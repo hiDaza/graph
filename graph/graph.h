@@ -14,7 +14,7 @@ typedef struct{
 typedef Graph *pGraph;
 
 
-pGraph createGraph(int n);s
+pGraph createGraph(int n);
 
 
 void destructGraph(pGraph g);
@@ -28,8 +28,9 @@ int haveEdge(pGraph g, int u, int v);
 void printEdges(pGraph g);
 
 
+pGraph readGraph();
 
-
+int degreeGraph(pGraph g, int u);
 
 
 #endif // GRAPH_H_INCLUDED

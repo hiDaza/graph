@@ -1,0 +1,11 @@
+# depslib dependency file v1.0
+1796062916 source:c:\users\gerson.lucas_unesp\desktop\graph\graph\main.c
+	"graph.h"
+
+1796063177 source:c:\users\gerson.lucas_unesp\desktop\graph\graph\graph.c
+	"graph.h"
+
+1796062682 c:\users\gerson.lucas_unesp\desktop\graph\graph\graph.h
+	<stdio.h>
+	<stdlib.h>
+
