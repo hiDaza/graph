@@ -81,6 +81,62 @@ pGraph readGraph(){
 
 
 int degreeGraph(pGraph g, int u){
+    int v, degree = 0;
 
+    for(int v = 0; v < g->n; v++){
+        if(g->adj[u][v] == 1){
+            degree++;
+        }
+    }
+    return degree;
 }
 
+
+
+int mostPopular(pGraph g){
+    int degree, maxDegree = 0, pos = 0;
+    for(int i = 0; i < g->n; i++){
+        degree = degreeGraph(g,i);
+        if(degree > maxDegree){
+            maxDegree = degree;
+            pos = i;
+        }
+    }
+
+    return pos;
+}
+
+
+void notFriends(pGraph g, int u){
+    int noFriends[g->n], size=0;
+    for(int v = 0; v < g->n; v++){
+        if(!g->adj[u][v] && v != u){
+            noFriends[size] = v;
+            size++;
+        }
+    }
+
+    for(int i =0; i < size; i++){
+        printf("Is not your friends: %d \n\n", noFriends[i]);
+    }
+}
+
+
+void recomendations(pGraph g, int u){
+    int recomendations[g->n], size=0;
+    for(int v = 0; v < g->n; v++){
+        if(g->adj[u][v]){
+            for(int w = 0; w < g->n; w++){
+                if(g->adj[v][w] && u != w && !g->adj[u][w]){
+                    recomendations[size] = w;
+                    size++;
+                }
+            }
+        }
+    }
+
+    for(int i = 0; i < size; i++){
+        printf("Have a possible friend from you in position: %d \n\n", recomendations[i]);
+    }
+
+}
