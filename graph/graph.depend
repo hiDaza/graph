@@ -19,3 +19,28 @@
 1796673984 source:c:\users\gerson.lucas_unesp\desktop\graph\graph\graph\graph.c
 	"graph.h"
 
+1797114706 source:/home/daza/projetos/graph/graph/graph/main.c
+	"MatrixAdjacencyGraph.h"
+	"ListAdjacencyGraph.h"
+
+1797088700 /home/daza/projetos/graph/graph/graph/graph.h
+	<stdio.h>
+	<stdlib.h>
+
+1797088657 source:/home/daza/projetos/graph/graph/graph/graph.c
+	"graph.h"
+
+1797114650 source:/home/daza/projetos/graph/graph/graph/ListAdjacencyGraph.c
+	"ListAdjacencyGraph.h"
+
+1797114110 /home/daza/projetos/graph/graph/graph/ListAdjacencyGraph.h
+	<stdio.h>
+	<stdlib.h>
+
+1797109436 /home/daza/projetos/graph/graph/graph/MatrixAdjacencyGraph.h
+	<stdio.h>
+	<stdlib.h>
+
+1797114772 source:/home/daza/projetos/graph/graph/graph/MatrixAdjacencyGraph.c
+	"MatrixAdjacencyGraph.h"
+

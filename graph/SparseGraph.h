@@ -32,5 +32,12 @@ pGraph readGraph();
 
 int degreeGraph(pGraph g, int u);
 
+int mostPopular(pGraph g);
+
+void notFriends(pGraph g, int u);
+
+void recomendations(pGraph g, int u);
+
+
 
 #endif // GRAPH_H_INCLUDED

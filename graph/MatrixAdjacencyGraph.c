@@ -1,4 +1,4 @@
-#include "graph.h"
+#include "MatrixAdjacencyGraph.h"
 
 /*
 typedef struct{
@@ -12,9 +12,9 @@ typedef Graph *pGraph;
 
 
 
-pGraph createGraph(int n){
+pGraphMatrix createGraphMatrix(int n){
     //inicializa grafo e armazena o tamanho de n e quantidade de adj
-    pGraph g = malloc(sizeof(Graph));
+    pGraphMatrix g = malloc(sizeof(GraphMatrix));
     g->n = n;
     g->adj = malloc(n * sizeof(int *));
 
@@ -32,7 +32,7 @@ pGraph createGraph(int n){
     return g;
 }
 
-void destructGraph(pGraph g){
+void destructGraphMatrix(pGraphMatrix g){
     for(int i = 0; i < g->n; i++){
         free(g->adj[i]);
     }
@@ -40,21 +40,21 @@ void destructGraph(pGraph g){
     free(g);
 }
 
-void inputEdge(pGraph g, int u, int v){
+void inputEdgeMatrix(pGraphMatrix g, int u, int v){
     g->adj[u][v] = 1;
     g->adj[v][u] = 1;
 }
 
-void removeEdge(pGraph g, int u, int v){
+void removeEdgeMatrix(pGraphMatrix g, int u, int v){
     g->adj[u][v] = 0;
     g->adj[v][u] = 0;
 }
 
-int haveEdge(pGraph g, int u, int v){
+int haveEdgeMatrix(pGraphMatrix g, int u, int v){
     return g->adj[u][v];
 }
 
-void printEdges(pGraph g){
+void printEdgesMatrix(pGraphMatrix g){
     for(int i = 0; i < g->n; i++){
         for(int j = 0; j < g->n; j++){
                 if(g->adj[i][j]){
@@ -65,22 +65,22 @@ void printEdges(pGraph g){
     }
 }
 
-pGraph readGraph(){
+pGraphMatrix readGraphMatrix(){
     int n,m,u,v;
-    pGraph g;
+    pGraphMatrix g;
     scanf("%d %d", &n,&m);
-    g = createGraph(n);
+    g = createGraphMatrix(n);
 
     for(int i = 0; i < m; i++){
         scanf("%d %d", &u,&v);
-        inputEdge(g,u,v);
+        inputEdgeMatrix(g,u,v);
     }
     return g;
 }
 
 
 
-int degreeGraph(pGraph g, int u){
+int degreeGraphMatrix(pGraphMatrix g, int u){
     int v, degree = 0;
 
     for(int v = 0; v < g->n; v++){
@@ -93,10 +93,10 @@ int degreeGraph(pGraph g, int u){
 
 
 
-int mostPopular(pGraph g){
+int mostPopularMatrix(pGraphMatrix g){
     int degree, maxDegree = 0, pos = 0;
     for(int i = 0; i < g->n; i++){
-        degree = degreeGraph(g,i);
+        degree = degreeGraphMatrix(g,i);
         if(degree > maxDegree){
             maxDegree = degree;
             pos = i;
@@ -107,7 +107,7 @@ int mostPopular(pGraph g){
 }
 
 
-void notFriends(pGraph g, int u){
+void notFriendsMatrix(pGraphMatrix g, int u){
     int noFriends[g->n], size=0;
     for(int v = 0; v < g->n; v++){
         if(!g->adj[u][v] && v != u){
@@ -122,7 +122,7 @@ void notFriends(pGraph g, int u){
 }
 
 
-void recomendations(pGraph g, int u){
+void recomendationsMatrix(pGraphMatrix g, int u){
     int recomendations[g->n], size=0;
     for(int v = 0; v < g->n; v++){
         if(g->adj[u][v]){
@@ -140,3 +140,33 @@ void recomendations(pGraph g, int u){
     }
 
 }
+
+
+int havePath(pGraphMatrix g, int s, int t){
+    int found;
+    int *visited = malloc(g->n * sizeof(int));
+    for(int i = 0; i < g->n; i++){
+        visited[i] = 0;
+    }
+    found = havePathRec(g,visited,s,t);
+    free(visited);
+    return found;
+}
+
+int havePathRec(pGraphMatrix g, int *visited, int v, int t){
+    if(v == t){
+        return 1;
+    }
+    visited[v] = 1;
+    for(int w = 0; w < g->n; w++){
+        if(g->adj[v][w] && !visited[w]){
+            if(havePathRec(g,visited,w,t)){
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+
+
