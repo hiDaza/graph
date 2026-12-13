@@ -19,9 +19,11 @@
 1796673984 source:c:\users\gerson.lucas_unesp\desktop\graph\graph\graph\graph.c
 	"graph.h"
 
-1797114706 source:/home/daza/projetos/graph/graph/graph/main.c
+1797191298 source:/home/daza/projetos/graph/graph/graph/main.c
 	"MatrixAdjacencyGraph.h"
 	"ListAdjacencyGraph.h"
+	"stackP.h"
+	"queuQ.h"
 
 1797088700 /home/daza/projetos/graph/graph/graph/graph.h
 	<stdio.h>
@@ -30,17 +32,33 @@
 1797088657 source:/home/daza/projetos/graph/graph/graph/graph.c
 	"graph.h"
 
-1797114650 source:/home/daza/projetos/graph/graph/graph/ListAdjacencyGraph.c
+1797115354 source:/home/daza/projetos/graph/graph/graph/ListAdjacencyGraph.c
 	"ListAdjacencyGraph.h"
 
 1797114110 /home/daza/projetos/graph/graph/graph/ListAdjacencyGraph.h
 	<stdio.h>
 	<stdlib.h>
 
-1797109436 /home/daza/projetos/graph/graph/graph/MatrixAdjacencyGraph.h
+1797192627 /home/daza/projetos/graph/graph/graph/MatrixAdjacencyGraph.h
 	<stdio.h>
 	<stdlib.h>
 
-1797114772 source:/home/daza/projetos/graph/graph/graph/MatrixAdjacencyGraph.c
+1797192494 source:/home/daza/projetos/graph/graph/graph/MatrixAdjacencyGraph.c
 	"MatrixAdjacencyGraph.h"
+	"stackP.h"
+	"queuQ.h"
+
+1797188484 /home/daza/projetos/graph/graph/graph/stackP.h
+	<stdio.h>
+	<stdlib.h>
+
+1797188678 source:/home/daza/projetos/graph/graph/graph/stackP.c
+	"stackP.h"
+
+1797191135 source:/home/daza/projetos/graph/graph/graph/queuQ.c
+	"queuQ.h"
+
+1797190292 /home/daza/projetos/graph/graph/graph/queuQ.h
+	<stdio.h>
+	<stdlib.h>
 

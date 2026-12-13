@@ -1,5 +1,7 @@
 #include "MatrixAdjacencyGraph.h"
 #include "ListAdjacencyGraph.h"
+#include "stackP.h"
+#include "queuQ.h"
 int main()
 {
     pGraphMatrix g = createGraphMatrix(6);
@@ -80,4 +82,105 @@ int main()
     }
 
 
+    printf("////////////////////////////////////////////////////\n");
+    printf("////////////////////////////////////////////////////\n");
+    printf("////////////////////////////////////////////////////\n");
+    printf("////////////////////////////////////////////////////\n");
+    printf("////////////////////////////////////////////////////\n");
+
+    StackP p;
+    initializeStack(&p);
+
+    if(stackEmpty(&p)){
+        printf("VAZIO:...\n");
+    }else{
+        printf("NAO VAZIO \n");
+    }
+    push(&p,2);
+    push(&p,7);
+    push(&p,11);
+    push(&p,1231);
+    push(&p,32452);
+    push(&p,1231);
+    push(&p,555);
+    push(&p,777);
+    push(&p,899);
+    push(&p,123);
+    push(&p,1);
+
+    printStack(p);
+      printf("////////////////////////////////////////////////////\n");
+
+    pop(&p);
+    pop(&p);
+    pop(&p);
+    pop(&p);
+    pop(&p);
+    pop(&p);
+
+    printStack(p);
+
+      printf("////////////////////////////////////////////////////\n");
+      printf("////////////////////////////////////////////////////\n");
+      printf("////////////////////////////////////////////////////\n");
+
+    int *vetStack;
+    vetStack = DepthSearchStack(g,0);
+    for(int i = 0; i < 8; i++){
+        printf("pos %d path %d\n",i,vetStack[i]);
+    }
+
+    printf("////////////////////////////////////////////////////\n");
+    printf("////////////////////////////////////////////////////\n");
+    printf("////////////////////////////////////////////////////\n");
+    printf("////////////////////////////////////////////////////\n");
+    printf("////////////////////////////////////////////////////\n");
+
+    QueuQ q;
+    initializeQueu(&q);
+    if(emptyQueu(&q)){
+        printf("VAZIOHAHAHAHA\n");
+    }
+    inputQueu(&q,1);
+    inputQueu(&q,7);
+    inputQueu(&q,111);
+    inputQueu(&q,1232);
+    inputQueu(&q,566);
+    inputQueu(&q,744);
+    inputQueu(&q,123);
+    inputQueu(&q,556);
+    inputQueu(&q,12322);
+
+    printQueu(q);
+    removeQueu(&q);
+    removeQueu(&q);
+
+    removeQueu(&q);
+
+    removeQueu(&q);
+
+    removeQueu(&q);
+
+    removeQueu(&q);
+
+        printf("////////////////////////////////////////////////////\n");
+
+            printf("////////////////////////////////////////////////////\n");
+
+                printf("////////////////////////////////////////////////////\n");
+
+    printQueu(q);
+
+
+    printf("////////////////////////////////////////////////////\n");
+    printf("////////////////////////////////////////////////////\n");
+    printf("////////////////////////////////////////////////////\n");
+    printf("////////////////////////////////////////////////////\n");
+    printf("////////////////////////////////////////////////////\n");
+
+    int *vetQueu;
+    vetQueu = breadthFirstSearch(g,0);
+    for(int i = 0; i < 8; i++){
+        printf("pos %d path %d\n",i,vetQueu[i]);
+    }
 }

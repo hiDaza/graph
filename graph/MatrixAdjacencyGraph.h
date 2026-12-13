@@ -42,4 +42,9 @@ int havePath(pGraphMatrix g, int s, int t);
 
 int havePathRec(pGraphMatrix g, int *visited, int v, int t);
 
+
+int *DepthSearchStack(pGraphMatrix g, int s);
+
+int *breadthFirstSearch(pGraphMatrix g, int s);
+
 #endif // GRAPH_H_INCLUDED

@@ -1,5 +1,6 @@
 #include "MatrixAdjacencyGraph.h"
-
+#include "stackP.h"
+#include "queuQ.h"
 /*
 typedef struct{
     int **adj;
@@ -168,5 +169,75 @@ int havePathRec(pGraphMatrix g, int *visited, int v, int t){
     return 0;
 }
 
+/*
+UTILIDADE DA BUSCA EM PROFUNDIDADE
+Detecção de ciclos:
+Enquanto você mergulha em um caminho, se encontrar um nó que já está no caminho atual, você achou um loop.
+
+Ordenação Topológica:
+Muito usada para resolver dependências (ex: qual matéria da faculdade fazer antes de outra, ou ordem de compilação de arquivos).
+
+Encontrar componentes fortemente conexos e pontes/articulações em redes
+(descobrir qual cabo ou servidor, se cair, desconecta uma rede inteira).
+*/
+
+int *DepthSearchStack(pGraphMatrix g, int s){
+    int v;
+    int *father = malloc(g->n * sizeof(int));
+    int *visited = malloc(g->n * sizeof(int));
+    for(int i = 0; i < g->n; i++){
+        father[i] = -1;
+        visited[i] = 0;
+    }
+    StackP p;
+    initializeStack(&p);
+    push(&p,s);
+    father[s] = 0;
+
+    while(p.top != NULL){
+        v = pop(&p);
+        visited[v] = 1;
+        for(int w = 0; w < g->n; w++){
+            if(g->adj[v][w] && !visited[w]){
+                father[w] = v;
+                push(&p,w);
+            }
+        }
+    }
+    destructStack(&p);
+    free(visited);
+    return father;
+
+}
+
+
+int *breadthFirstSearch(pGraphMatrix g, int s){
+    int v;
+    int *father = malloc(g->n * sizeof(int));
+    int *visited = malloc(g->n * sizeof(int));
+    for(int i = 0; i < g->n; i++){
+        father[i] = -1;
+        visited[i] = 0;
+    }
+    QueuQ q;
+    initializeQueu(&q);
+    inputQueu(&q,s);
+    father[s] = s;
+    visited[s] = 1;
+    while(!emptyQueu(&q)){
+        v = removeQueu(&q);
+        for(int w = 0; w < g->n; w++){
+            if(g->adj[v][w] && !visited[w]){
+                visited[w] = 1;
+                father[w] = v;
+                inputQueu(&q,w);
+            }
+        }
+    }
+    destructQueu(&q);
+    free(visited);
+    return father;
+
+}
 
 
