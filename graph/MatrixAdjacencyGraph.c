@@ -237,7 +237,6 @@ int *breadthFirstSearch(pGraphMatrix g, int s){
     destructQueu(&q);
     free(visited);
     return father;
-
 }
 
 

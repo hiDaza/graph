@@ -183,4 +183,38 @@ int main()
     for(int i = 0; i < 8; i++){
         printf("pos %d path %d\n",i,vetQueu[i]);
     }
+
+
+
+
+
+    printf("////////////////////////////////////////////////////\n");
+    printf("////////////////////////////////////////////////////\n");
+    printf("////////////////////////////////////////////////////\n");
+    printf("////////////////////////////////////////////////////\n");
+    printf("////////////////////////////////////////////////////\n");
+
+    pGraphList gListDigraph = createGraphList(9);
+
+    inputListDigraph(gListDigraph,0,1);
+    inputListDigraph(gListDigraph,0,2);
+    inputListDigraph(gListDigraph,1,3);
+    inputListDigraph(gListDigraph,1,4);
+    inputListDigraph(gListDigraph,1,7);
+    inputListDigraph(gListDigraph,2,1);
+    inputListDigraph(gListDigraph,2,3);
+    inputListDigraph(gListDigraph,2,5);
+    inputListDigraph(gListDigraph,3,4);
+    inputListDigraph(gListDigraph,3,5);
+    inputListDigraph(gListDigraph,4,5);
+    inputListDigraph(gListDigraph,4,6);
+    inputListDigraph(gListDigraph,5,6);
+    inputListDigraph(gListDigraph,8,5);
+
+    topologicalSorting(gListDigraph);
+
+
+
+
+
 }

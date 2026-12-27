@@ -7,6 +7,7 @@
 
 typedef struct No{
     int v;
+    int weight;
     struct No *prox;
 }No;
 
@@ -18,6 +19,11 @@ typedef struct{
 }GraphList;
 
 typedef GraphList *pGraphList;
+
+
+
+
+
 
 pGraphList createGraphList(int n);
 
@@ -42,5 +48,11 @@ void foundComponentsRec(pGraphList g,int *components,int c,int i);
 int *foundPaths(pGraphList g, int s);
 
 void depthSearch(pGraphList g, int *father, int p, int v);
+
+void inputListDigraph(pGraphList g, int u, int v);
+
+void topologicalSorting(pGraphList g);
+
+void visitRec(pGraphList g, int *visited, int v);
 
 #endif // LISTADJACENCYGRAPH_H_INCLUDED

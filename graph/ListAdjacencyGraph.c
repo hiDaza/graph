@@ -175,3 +175,38 @@ void printPath(int v, int *father){
     printf("%d",v);
 }
 
+
+
+
+void inputListDigraph(pGraphList g, int u, int v){
+    g->adj[u] = inputEdgeList(g->adj[u],v);
+    ///quando for remover do digrafo usar removeEdge e nao removeEdgeLIist///
+}
+
+
+void topologicalSorting(pGraphList g){
+    int *visited = malloc(g->n * sizeof(int));
+    for(int s = 0; s < g->n; s++){
+        visited[s] = 0;
+    }
+    for(int s = 0; s < g->n; s++){
+        if(!visited[s]){
+            visitRec(g, visited, s);
+        }
+    }
+    free(visited);
+    printf("\n");
+}
+
+
+void visitRec(pGraphList g, int *visited, int v){
+    pNo t;
+    visited[v] = 1;
+    for(t = g->adj[v]; t != NULL; t = t->prox){
+        if(!visited[t->v]){
+            visitRec(g,visited,t->v);
+        }
+    }
+    printf("%d ",v);
+}
+

@@ -62,3 +62,39 @@
 	<stdio.h>
 	<stdlib.h>
 
+1797191135source:/home/daza/projetos/graph/graph/graph/queuQ.c
+	"queuQ.h"
+
+1797190292/home/daza/projetos/graph/graph/graph/queuQ.h
+	<stdio.h>
+	<stdlib.h>
+
+1797188678source:/home/daza/projetos/graph/graph/graph/stackP.c
+	"stackP.h"
+
+1797188484/home/daza/projetos/graph/graph/graph/stackP.h
+	<stdio.h>
+	<stdlib.h>
+
+1798396860source:/home/daza/projetos/graph/graph/graph/main.c
+	"MatrixAdjacencyGraph.h"
+	"ListAdjacencyGraph.h"
+	"stackP.h"
+	"queuQ.h"
+
+1797192627/home/daza/projetos/graph/graph/graph/MatrixAdjacencyGraph.h
+	<stdio.h>
+	<stdlib.h>
+
+1798398850/home/daza/projetos/graph/graph/graph/ListAdjacencyGraph.h
+	<stdio.h>
+	<stdlib.h>
+
+1798391272source:/home/daza/projetos/graph/graph/graph/MatrixAdjacencyGraph.c
+	"MatrixAdjacencyGraph.h"
+	"stackP.h"
+	"queuQ.h"
+
+1798396537source:/home/daza/projetos/graph/graph/graph/ListAdjacencyGraph.c
+	"ListAdjacencyGraph.h"
+
