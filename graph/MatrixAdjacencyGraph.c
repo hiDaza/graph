@@ -12,6 +12,20 @@ typedef Graph *pGraph;
 */
 
 
+///FUNÇÕES USADAS PARA RECOMENDAÇÃO DE MÚSICAS -
+/// ----- createGraphMatrix
+/// ----- inputEdgeMatrix
+/// ----- haveEdgeMatrix
+/// ----- degreeGraphMatrix
+/// ----- mostPopularMatrix
+/// ----- destructGraphMatrix
+/// ----- recomendationsMatrix --- realizado mudança do código original - retorna vetor int*
+/// ----- notFriendsMatrix     --- realizado mudança do código original - retorna vetor int*
+
+/// /////////////////////////////////////////// ///
+
+
+
 
 pGraphMatrix createGraphMatrix(int n){
     //inicializa grafo e armazena o tamanho de n e quantidade de adj
@@ -39,6 +53,14 @@ void destructGraphMatrix(pGraphMatrix g){
     }
     free(g->adj);
     free(g);
+}
+
+void inputEdgeDigraphMatrix(pGraphMatrix g, int u, int v){
+    g->adj[u][v] = 1;
+}
+
+void removeEdgeDigraphMatrix(pGraphMatrix g, int u, int v){
+    g->adj[u][v] = 0;
 }
 
 void inputEdgeMatrix(pGraphMatrix g, int u, int v){
@@ -108,37 +130,47 @@ int mostPopularMatrix(pGraphMatrix g){
 }
 
 
-void notFriendsMatrix(pGraphMatrix g, int u){
-    int noFriends[g->n], size=0;
+int *notFriendsMatrix(pGraphMatrix g, int u, int *outSize){
+    int *noFriends = malloc(g->n * sizeof(int));
+    int size=0;
+
     for(int v = 0; v < g->n; v++){
         if(!g->adj[u][v] && v != u){
             noFriends[size] = v;
             size++;
         }
     }
+    *outSize = size;
+    return noFriends;
 
-    for(int i =0; i < size; i++){
-        printf("Is not your friends: %d \n\n", noFriends[i]);
-    }
 }
 
 
-void recomendationsMatrix(pGraphMatrix g, int u){
-    int recomendations[g->n], size=0;
+int *recomendationsMatrix(pGraphMatrix g, int u, int *outSize){
+    int *recomendations = malloc(g->n *  sizeof(int));
+    int size = 0;
+
+    int *alreadyAdded = malloc(g->n * sizeof(int));
+    for(int i = 0; i < g->n; i++){
+        alreadyAdded[i] = 0;
+    }
+
     for(int v = 0; v < g->n; v++){
         if(g->adj[u][v]){
             for(int w = 0; w < g->n; w++){
-                if(g->adj[v][w] && u != w && !g->adj[u][w]){
+                if(g->adj[v][w] && u != w && !g->adj[u][w] && !alreadyAdded[w]){
                     recomendations[size] = w;
                     size++;
+                    alreadyAdded[w] = 1;
                 }
             }
         }
     }
 
-    for(int i = 0; i < size; i++){
-        printf("Have a possible friend from you in position: %d \n\n", recomendations[i]);
-    }
+    free(alreadyAdded);
+    *outSize = size;
+
+    return recomendations;
 
 }
 

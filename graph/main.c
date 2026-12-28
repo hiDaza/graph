@@ -2,6 +2,8 @@
 #include "ListAdjacencyGraph.h"
 #include "stackP.h"
 #include "queuQ.h"
+
+/*
 int main()
 {
     pGraphMatrix g = createGraphMatrix(6);
@@ -215,6 +217,165 @@ int main()
 
 
 
+*/
 
 
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+#include "MatrixAdjacencyGraph.h"
+#include "musicPlayer.h"
+
+#define G_RAP   15
+#define G_MPB   16
+#define G_SOUL  17
+#define G_FUNK  18
+#define G_SAMBA 19
+
+void showMenu(void) {
+    printf("\n=== MUSIC PLAYER ===\n");
+    printf("[1] Proxima recomendada\n");
+    printf("[2] Escolher musica manualmente\n");
+    printf("[3] Parar musica\n");
+    printf("[0] Sair\n");
+    printf("Escolha: ");
+}
+
+void listCatalog(const Music catalog[], int totalMusics, const char *genderNames[]) {
+    printf("\n--- Catalogo ---\n");
+    for (int i = 0; i < totalMusics; i++) {
+        printf("[%2d] %s - %s (%s)\n",
+               catalog[i].id,
+               catalog[i].title,
+               catalog[i].artist,
+               genderNames[catalog[i].genderID]);
+    }
+}
+
+int main(void) {
+    srand((unsigned int)time(NULL)); // Sorteios diferentes a cada execucao
+
+    const char *genderNames[] = {"RAP", "MPB", "SOUL", "FUNK", "SAMBA"};
+
+    // 1. Catalogo de musicas (15 faixas: vertices 0 a 14)
+    Music catalog[] = {
+        // 0: RAP
+        {0,  0, "Benca",                                  "Djonga",         "musicas/benca.mp3"},
+        {1,  0, "PPRT",                                   "Djonga",         "musicas/PPRT.mp3"},
+        {2,  0, "O Que a Julia Vai Ser",                  "Ajuliacosta",    "musicas/oqueajuliavaiser.mp3"},
+
+        // 1: MPB
+        {3,  1, "Leaozinho",                              "Caetano Veloso", "musicas/leaozinho.mp3"},
+        {4,  1, "Oceano",                                 "Djavan",         "musicas/oceano.mp3"},
+        {5,  1, "Pra Nao Dizer Que Nao Falei das Flores", "Geraldo Vandre", "musicas/pranaodizerquenaofaleidasflores.mp3"},
+
+        // 2: SOUL
+        {6,  2, "Que Beleza",                             "Tim Maia",       "musicas/quebeleza.mp3"},
+        {7,  2, "Zumbi",                                  "Jorge Ben",      "musicas/zumbi.mp3"},
+        {8,  2, "Mandamentos Black",                      "Gerson",         "musicas/mandamentosblack.mp3"},
+
+        // 3: FUNK
+        {9,  3, "A Danca",                                "Hariel",         "musicas/adanca.mp3"},
+        {10, 3, "Piramide Social",                        "Hariel",         "musicas/piramidesocial.mp3"},
+        {11, 3, "Cheia de Marra",                         "Livinho",        "musicas/cheiademarra.mp3"},
+
+        // 4: SAMBA
+        {12, 4, "Faixa Amarela",                          "Zeca Pagodinho", "musicas/faixamarela.mp3"},
+        {13, 4, "Nao Deixe o Samba Morrer",               "Alcione",        "musicas/naodeixeosambamorrer.mp3"},
+        {14, 4, "Mas Que Nada",                           "Jorge Ben",      "musicas/masquenada.mp3"}
+    };
+    int totalMusics = sizeof(catalog) / sizeof(catalog[0]);
+
+    // 2. Digrafo bipartido (20 vertices: 15 musicas + 5 generos)
+    pGraphMatrix g = createGraphMatrix(20);
+
+    // Pertencimento real: Genero <-> Propria musica
+    for (int i = 0; i < totalMusics; i++) {
+        int genreVertex = 15 + catalog[i].genderID;
+        inputEdgeDigraphMatrix(g, genreVertex, catalog[i].id); // Genero --> Musica
+        inputEdgeDigraphMatrix(g, catalog[i].id, genreVertex); // Musica --> Proprio genero
+    }
+
+    // Pontes direcionadas (suas anotacoes): Musica --> Outros generos
+    inputEdgeDigraphMatrix(g, 0,  G_MPB);   // Benca (RAP) -> MPB
+    inputEdgeDigraphMatrix(g, 0,  G_SOUL);  // Benca (RAP) -> SOUL
+    inputEdgeDigraphMatrix(g, 1,  G_SOUL);  // PPRT (RAP) -> SOUL
+    inputEdgeDigraphMatrix(g, 6,  G_FUNK);  // Que Beleza (SOUL) -> FUNK
+    inputEdgeDigraphMatrix(g, 6,  G_MPB);   // Que Beleza (SOUL) -> MPB
+    inputEdgeDigraphMatrix(g, 7,  G_SAMBA); // Zumbi (SOUL) -> SAMBA
+    inputEdgeDigraphMatrix(g, 9,  G_MPB);   // A Danca (FUNK) -> MPB
+    inputEdgeDigraphMatrix(g, 10, G_RAP);   // Piramide Social (FUNK) -> RAP
+    inputEdgeDigraphMatrix(g, 13, G_MPB);   // Nao Deixe o Samba Morrer (SAMBA) -> MPB
+    inputEdgeDigraphMatrix(g, 14, G_MPB);   // Mas Que Nada (SAMBA) -> MPB
+
+    // 3. Inicializa o player
+    if (!initPlayer()) {
+        printf("Erro ao inicializar o motor de audio.\n");
+        destructGraphMatrix(g);
+        return 1;
+    }
+
+    int currentMusicId = -1; // Nenhuma musica tocando ao abrir
+    int option = -1;
+
+    while (option != 0) {
+        showMenu();
+        if (scanf("%d", &option) != 1) {
+            break;
+        }
+
+        switch (option) {
+            case 1: {
+                if (currentMusicId == -1) {
+                    printf("\nEscolha uma musica primeiro na opcao [2]!\n");
+                    break;
+                }
+
+                int nextId = getNextRecommendation(g, currentMusicId, catalog, totalMusics);
+
+                if (nextId >= 0 && nextId < totalMusics) {
+                    currentMusicId = nextId;
+                    printf("\nTocando agora: %s - %s (%s)\n",
+                           catalog[currentMusicId].title,
+                           catalog[currentMusicId].artist,
+                           genderNames[catalog[currentMusicId].genderID]);
+                    playMusic(&catalog[currentMusicId]);
+                } else {
+                    printf("\nNao foi possivel encontrar uma recomendacao.\n");
+                }
+                break;
+            }
+            case 2: {
+                int chosenId;
+                listCatalog(catalog, totalMusics, genderNames);
+                printf("Digite o ID da musica: ");
+                if (scanf("%d", &chosenId) == 1 && chosenId >= 0 && chosenId < totalMusics) {
+                    currentMusicId = chosenId;
+                    printf("\nTocando agora: %s - %s (%s)\n",
+                           catalog[currentMusicId].title,
+                           catalog[currentMusicId].artist,
+                           genderNames[catalog[currentMusicId].genderID]);
+                    playMusic(&catalog[currentMusicId]);
+                } else {
+                    printf("\nID invalido.\n");
+                }
+                break;
+            }
+            case 3:
+                stopMusic();
+                printf("\nMusica parada.\n");
+                break;
+            case 0:
+                printf("\nEncerrando player...\n");
+                break;
+            default:
+                printf("\nOpcao invalida.\n");
+                break;
+        }
+    }
+
+    // 4. Limpeza
+    closePlayer();
+    destructGraphMatrix(g);
+    return 0;
 }

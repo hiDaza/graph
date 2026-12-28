@@ -1,4 +1,4 @@
-#include "BinaryHeap.h"
+#include "binaryHeap.h"
 #include <stdlib.h>
 
 #define FATHER(i) ((i - 1) / 2)

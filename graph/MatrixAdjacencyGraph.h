@@ -23,6 +23,10 @@ void inputEdgeMatrix(pGraphMatrix g, int u, int v);
 
 void removeEdgeMatrix(pGraphMatrix g, int u, int v);
 
+void inputEdgeDigraphMatrix(pGraphMatrix g, int u, int v);
+
+void removeEdgeDigraphMatrix(pGraphMatrix g, int u, int v);
+
 int haveEdgeMatrix(pGraphMatrix g, int u, int v);
 
 void printEdgesMatrix(pGraphMatrix g);
@@ -34,9 +38,9 @@ int degreeGraphMatrix(pGraphMatrix g, int u);
 
 int mostPopularMatrix(pGraphMatrix g);
 
-void notFriendsMatrix(pGraphMatrix g, int u);
+int *notFriendsMatrix(pGraphMatrix g, int u, int *outSize); ///FUNÇÃO ALTERADA PARA PLAYER
 
-void recomendationsMatrix(pGraphMatrix g, int u);
+int *recomendationsMatrix(pGraphMatrix g, int u, int *outSize); /// FUNÇÃO ALTERADA PARA PLAYER
 
 int havePath(pGraphMatrix g, int s, int t);
 

@@ -14,6 +14,8 @@ typedef struct{
 }GraphList;
 */
 
+
+
 pGraphList createGraphList(int n){
 
     pGraphList g = malloc(sizeof(GraphList));

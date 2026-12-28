@@ -76,13 +76,14 @@
 	<stdio.h>
 	<stdlib.h>
 
-1798396860source:/home/daza/projetos/graph/graph/graph/main.c
+1798488114source:/home/daza/projetos/graph/graph/graph/main.c
+	<stdio.h>
+	<stdlib.h>
+	<time.h>
 	"MatrixAdjacencyGraph.h"
-	"ListAdjacencyGraph.h"
-	"stackP.h"
-	"queuQ.h"
+	"musicPlayer.h"
 
-1797192627/home/daza/projetos/graph/graph/graph/MatrixAdjacencyGraph.h
+1798488810/home/daza/projetos/graph/graph/graph/MatrixAdjacencyGraph.h
 	<stdio.h>
 	<stdlib.h>
 
@@ -90,11 +91,128 @@
 	<stdio.h>
 	<stdlib.h>
 
-1798391272source:/home/daza/projetos/graph/graph/graph/MatrixAdjacencyGraph.c
+1798488826source:/home/daza/projetos/graph/graph/graph/MatrixAdjacencyGraph.c
 	"MatrixAdjacencyGraph.h"
 	"stackP.h"
 	"queuQ.h"
 
-1798396537source:/home/daza/projetos/graph/graph/graph/ListAdjacencyGraph.c
+1798471175source:/home/daza/projetos/graph/graph/graph/ListAdjacencyGraph.c
 	"ListAdjacencyGraph.h"
+
+1798482215source:/home/daza/projetos/graph/graph/graph/binaryHeap.c
+	"binaryHeap.h"
+	<stdlib.h>
+
+1798399430/home/daza/projetos/graph/graph/graph/binaryHeap.h
+
+1798482266/home/daza/projetos/graph/graph/graph/musicPlayer.h
+	"MatrixAdjacencyGraph.h"
+
+1798489154source:/home/daza/projetos/graph/graph/graph/musicPlayer.c
+	"miniaudio.h"
+	"musicPlayer.h"
+	<stdio.h>
+	<stdlib.h>
+
+1798471648/home/daza/projetos/graph/graph/graph/miniaudio.h
+	<stddef.h>
+	<stdint.h>
+	<pthread.h>
+	<stdalign.h>
+	<stdarg.h>
+	<assert.h>
+	<limits.h>
+	<math.h>
+	<stdlib.h>
+	<string.h>
+	<stdarg.h>
+	<stdio.h>
+	<strings.h>
+	<wchar.h>
+	<float.h>
+	<windows.h>
+	<sched.h>
+	<pthread.h>
+	<sys/time.h>
+	<time.h>
+	<unistd.h>
+	<stat.h>
+	<sys/stat.h>
+	<emscripten/emscripten.h>
+	<stdint.h>
+	<immintrin.h>
+	<emmintrin.h>
+	<arm_neon.h>
+	<intrin.h>
+	<sys/system_properties.h>
+	<errno.h>
+	<android/log.h>
+	<intrin.h>
+	<dlfcn.h>
+	<AvailabilityMacros.h>
+	<mach/mach_time.h>
+	<sys/types.h>
+	<audioclient.h>
+	<mmdeviceapi.h>
+	<poll.h>
+	<sys/eventfd.h>
+	<alsa/asoundlib.h>
+	<errno.h>
+	<pulse/pulseaudio.h>
+	<jack/jack.h>
+	<TargetConditionals.h>
+	<CoreAudio/CoreAudio.h>
+	<AVFoundation/AVFoundation.h>
+	<AudioToolbox/AudioToolbox.h>
+	<fcntl.h>
+	<sys/audioio.h>
+	<sys/soundcard.h>
+	<fcntl.h>
+	<poll.h>
+	<errno.h>
+	<sys/stat.h>
+	<sys/types.h>
+	<sys/ioctl.h>
+	<sys/audioio.h>
+	<sys/param.h>
+	<sys/param.h>
+	<sys/ioctl.h>
+	<unistd.h>
+	<fcntl.h>
+	<sys/soundcard.h>
+	<AAudio/AAudio.h>
+	<SLES/OpenSLES.h>
+	<SLES/OpenSLES_Android.h>
+	<emscripten/emscripten.h>
+	<emscripten/webaudio.h>
+	<stddef.h>
+	<stddef.h>
+	<stddef.h>
+	<stdlib.h>
+	<string.h>
+	<limits.h>
+	<stdio.h>
+	<wchar.h>
+	<assert.h>
+	<endian.h>
+	<stdlib.h>
+	<string.h>
+	<smmintrin.h>
+	<emmintrin.h>
+	<arm_neon.h>
+	<intrin.h>
+	<assert.h>
+	<intrinsics.h>
+	<intrin.h>
+	<stdio.h>
+	<wchar.h>
+	<stdlib.h>
+	<string.h>
+	<limits.h>
+	<intrin.h>
+	<emmintrin.h>
+	<arm_neon.h>
+	<assert.h>
+	<stdio.h>
+	<wchar.h>
 
