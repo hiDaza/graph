@@ -13,26 +13,26 @@ typedef struct{
     int sizeN;
 }FP;
 
-typedef FP *p_fp;
+typedef FP *pFp;
 
-p_fp createFP(int sizeN);
+pFp createFP(int sizeN);
 
-void destructFP(p_fp h);
+void destructFP(pFp h);
 
-void swapItem(p_fp h, int i, int j);
+void swapItem(pFp h, int i, int j);
 
-void upHeap(p_fp h, int i);
+void upHeap(pFp h, int i);
 
-void downHeap(p_fp h, int i);
+void downHeap(pFp h, int i);
 
-void inputFP(p_fp h, int vertex, int priority);
+void inputFP(pFp h, int vertex, int priority);
 
-int emptyFP(p_fp h);
+int emptyFP(pFp h);
 
-int extractMin(p_fp h);
+int extractMin(pFp h);
 
-int getPriority(p_fp h, int vertex);
+int getPriority(pFp h, int vertex);
 
-void decreasePriority(p_fp h, int vertex, int newPriority);
+void decreasePriority(pFp h, int vertex, int newPriority);
 
 #endif // BINARYHEAP_H_INCLUDED

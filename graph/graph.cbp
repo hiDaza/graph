@@ -52,6 +52,9 @@
 		<Unit filename="main.c">
 			<Option compilerVar="CC" />
 		</Unit>
+		<Unit filename="main_benchmark.c">
+			<Option compilerVar="CC" />
+		</Unit>
 		<Unit filename="miniaudio.h" />
 		<Unit filename="musicPlayer.c">
 			<Option compilerVar="CC" />
