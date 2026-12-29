@@ -42,6 +42,8 @@ int *notFriendsMatrix(pGraphMatrix g, int u, int *outSize); ///FUNÇÃO ALTERADA
 
 int *recomendationsMatrix(pGraphMatrix g, int u, int *outSize); /// FUNÇÃO ALTERADA PARA PLAYER
 
+int *recomendationsMatrixnoBuble(pGraphMatrix g, int u, int *history, int historySize, int totalMusics, int *outSize);
+
 int havePath(pGraphMatrix g, int s, int t);
 
 int havePathRec(pGraphMatrix g, int *visited, int v, int t);

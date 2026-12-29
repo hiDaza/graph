@@ -167,9 +167,62 @@ int *recomendationsMatrix(pGraphMatrix g, int u, int *outSize){
         }
     }
 
+
     free(alreadyAdded);
     *outSize = size;
 
+    return recomendations;
+
+}
+
+int *recomendationsMatrixnoBuble(pGraphMatrix g, int u, int *history, int historySize, int totalMusics, int *outSize){
+    int *recomendations = malloc(g->n *  sizeof(int));
+    int size = 0;
+
+    int *alreadyAdded = malloc(g->n * sizeof(int));
+    for(int i = 0; i < g->n; i++){
+        alreadyAdded[i] = 0;
+    }
+
+    for(int i = 0; i < historySize; i++){
+        if(history[i] >= 0){
+            alreadyAdded[history[i]] = 1;
+        }
+    }
+
+
+
+    for(int v = 0; v < g->n; v++){
+        if(g->adj[u][v]){
+            for(int w = 0; w < g->n; w++){
+                if(g->adj[v][w] && u != w && !g->adj[u][w] && !alreadyAdded[w]){
+                    recomendations[size] = w;
+                    size++;
+                    alreadyAdded[w] = 1;
+                }
+            }
+        }
+    }
+
+
+    ///ESGOTOU A BOLHA
+    if(size == 0){
+        int noFriendsSize = 0;
+        int *noFriends = notFriendsMatrix(g, u, &noFriendsSize);
+        for(int i = 0; i < noFriendsSize; i++){
+            int w = noFriends[i];
+            if(!alreadyAdded[w]){
+                recomendations[size] = w;
+                size++;
+                alreadyAdded[w] = 1;
+            }
+        }
+        free(noFriends);
+    }
+
+
+    free(alreadyAdded);
+    *outSize = size;
     return recomendations;
 
 }

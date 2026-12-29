@@ -21,4 +21,5 @@ void stopMusic();
 
 int getNextRecommendation(pGraphMatrix g, int currentId, const Music catalog[], int totalMusics);
 
+int getNextRecommendationNoBubble(pGraphMatrix g, int currentMusicID, int *history, int historySize, int totalMusics);
 #endif // MUSICPLAYER_H_INCLUDED

@@ -232,11 +232,12 @@ int main()
 #define G_FUNK  18
 #define G_SAMBA 19
 
-void showMenu(void) {
+void showMenu() {
     printf("\n=== MUSIC PLAYER ===\n");
-    printf("[1] Proxima recomendada\n");
-    printf("[2] Escolher musica manualmente\n");
-    printf("[3] Parar musica\n");
+    printf("[1] Proxima recomendada (Modo Bolha)\n");
+    printf("[2] Proxima recomendada (Modo Sem Bolhas)\n");
+    printf("[3] Escolher musica manualmente\n");
+    printf("[4] Parar musica\n");
     printf("[0] Sair\n");
     printf("Escolha: ");
 }
@@ -252,8 +253,8 @@ void listCatalog(const Music catalog[], int totalMusics, const char *genderNames
     }
 }
 
-int main(void) {
-    srand((unsigned int)time(NULL)); // Sorteios diferentes a cada execucao
+int main() {
+    srand((unsigned int)time(NULL));
 
     const char *genderNames[] = {"RAP", "MPB", "SOUL", "FUNK", "SAMBA"};
 
@@ -280,7 +281,7 @@ int main(void) {
         {11, 3, "Cheia de Marra",                         "Livinho",        "musicas/cheiademarra.mp3"},
 
         // 4: SAMBA
-        {12, 4, "Faixa Amarela",                          "Zeca Pagodinho", "musicas/faixamarela.mp3"},
+        {12, 4, "Faixa Amarela",                          "Zeca Pagodinho", "musicas/faixaamarela.mp3"},
         {13, 4, "Nao Deixe o Samba Morrer",               "Alcione",        "musicas/naodeixeosambamorrer.mp3"},
         {14, 4, "Mas Que Nada",                           "Jorge Ben",      "musicas/masquenada.mp3"}
     };
@@ -317,6 +318,8 @@ int main(void) {
 
     int currentMusicId = -1; // Nenhuma musica tocando ao abrir
     int option = -1;
+    int history[15];
+    int historySize = 0;
 
     while (option != 0) {
         showMenu();
@@ -324,58 +327,78 @@ int main(void) {
             break;
         }
 
-        switch (option) {
-            case 1: {
-                if (currentMusicId == -1) {
-                    printf("\nEscolha uma musica primeiro na opcao [2]!\n");
+    switch (option) {
+                case 1: {
+                    if (currentMusicId == -1) {
+                        printf("\nEscolha uma musica primeiro na opcao [3]!\n");
+                        break;
+                    }
+
+                    int nextId = getNextRecommendation(g, currentMusicId, catalog, totalMusics);
+
+                    if (nextId >= 0 && nextId < totalMusics) {
+                        currentMusicId = nextId;
+                        printf("\n[MODO BOLHA] Tocando agora: %s - %s (%s)\n",
+                               catalog[currentMusicId].title,
+                               catalog[currentMusicId].artist,
+                               genderNames[catalog[currentMusicId].genderID]);
+                        playMusic(&catalog[currentMusicId]);
+                    } else {
+                        printf("\nNao foi possivel encontrar uma recomendacao.\n");
+                    }
                     break;
                 }
+                case 2: {
+                    if (currentMusicId == -1) {
+                        printf("\nEscolha uma musica primeiro na opcao [3]!\n");
+                        break;
+                    }
 
-                int nextId = getNextRecommendation(g, currentMusicId, catalog, totalMusics);
+                    int nextId = getNextRecommendationNoBubble(g, currentMusicId, history, historySize, totalMusics);
 
-                if (nextId >= 0 && nextId < totalMusics) {
-                    currentMusicId = nextId;
-                    printf("\nTocando agora: %s - %s (%s)\n",
-                           catalog[currentMusicId].title,
-                           catalog[currentMusicId].artist,
-                           genderNames[catalog[currentMusicId].genderID]);
-                    playMusic(&catalog[currentMusicId]);
-                } else {
-                    printf("\nNao foi possivel encontrar uma recomendacao.\n");
+                    if (nextId >= 0 && nextId < totalMusics) {
+                        currentMusicId = nextId;
+                        history[historySize++] = currentMusicId; // Salva no historico
+                        printf("\n[SEM BOLHAS] Tocando agora: %s - %s (%s)\n",
+                               catalog[currentMusicId].title,
+                               catalog[currentMusicId].artist,
+                               genderNames[catalog[currentMusicId].genderID]);
+                        playMusic(&catalog[currentMusicId]);
+                    } else {
+                        printf("\nVoce ja ouviu todas as musicas do catalogo! Reiniciando historico...\n");
+                        historySize = 0;
+                        history[historySize++] = currentMusicId;
+                    }
+                    break;
                 }
-                break;
-            }
-            case 2: {
-                int chosenId;
-                listCatalog(catalog, totalMusics, genderNames);
-                printf("Digite o ID da musica: ");
-                if (scanf("%d", &chosenId) == 1 && chosenId >= 0 && chosenId < totalMusics) {
-                    currentMusicId = chosenId;
-                    printf("\nTocando agora: %s - %s (%s)\n",
-                           catalog[currentMusicId].title,
-                           catalog[currentMusicId].artist,
-                           genderNames[catalog[currentMusicId].genderID]);
-                    playMusic(&catalog[currentMusicId]);
-                } else {
-                    printf("\nID invalido.\n");
+                case 3: {
+                    int chosenId;
+                    listCatalog(catalog, totalMusics, genderNames);
+                    printf("Digite o ID da musica: ");
+                    if (scanf("%d", &chosenId) == 1 && chosenId >= 0 && chosenId < totalMusics) {
+                        currentMusicId = chosenId;
+                        historySize = 0; // Reinicia o historico ao escolher manualmente
+                        history[historySize++] = currentMusicId;
+                        printf("\nTocando agora: %s - %s (%s)\n",
+                               catalog[currentMusicId].title,
+                               catalog[currentMusicId].artist,
+                               genderNames[catalog[currentMusicId].genderID]);
+                        playMusic(&catalog[currentMusicId]);
+                    } else {
+                        printf("\nID invalido.\n");
+                    }
+                    break;
                 }
-                break;
+                case 4:
+                    stopMusic();
+                    printf("\nMusica parada.\n");
+                    break;
+                case 0:
+                    printf("\nEncerrando player...\n");
+                    break;
+                default:
+                    printf("\nOpcao invalida.\n");
+                    break;
             }
-            case 3:
-                stopMusic();
-                printf("\nMusica parada.\n");
-                break;
-            case 0:
-                printf("\nEncerrando player...\n");
-                break;
-            default:
-                printf("\nOpcao invalida.\n");
-                break;
-        }
     }
-
-    // 4. Limpeza
-    closePlayer();
-    destructGraphMatrix(g);
-    return 0;
 }

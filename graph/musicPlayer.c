@@ -84,3 +84,19 @@ int getNextRecommendation(pGraphMatrix g, int currentMusicId, const Music catalo
 
 }
 
+int getNextRecommendationNoBubble(pGraphMatrix g, int currentMusicID, int *history, int historySize, int totalMusics){
+    int qtd = 0;
+    int *vet = recomendationsMatrixnoBuble(g, currentMusicID, history, historySize, totalMusics, &qtd);
+
+    if(qtd == 0){
+        free(vet);
+        return -1 ;
+    }
+
+    int drawIndex = rand() % qtd;
+    int nextId = vet[drawIndex];
+    free(vet);
+    return nextId;
+
+}
+
