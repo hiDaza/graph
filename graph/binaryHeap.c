@@ -8,8 +8,8 @@
 
 ///LEMBRAR --- TODA VEZ QUE EU DIMINUIR A PRIORIDADE EU DEVO VERIFICAR SE É POSSÍVEL SWAPAR O VALOR COM O PAI, AVÕ OU BISAVÕ.. (I - 1) / 2
     /// SEMPRE QUE EU EXTRAIR O MINIMO EU TENHO QUE TROCAR A POS DELE COM A DO ULTIMO VALOR DO HEAP E DIMINUIR O TAMANHO, DEPOIS TENHO QUE DESCER O NOVO VALOR QUE CHEGOU NA POS 0 COMPARANDO COM FILHOS 2*(I+1) E 2*(I+2)
-p_fp createFP(int sizeN){
-    p_fp h = malloc(sizeof(FP));
+pFp createFP(int sizeN){
+    pFp h = malloc(sizeof(FP));
     h->v = malloc(sizeN * sizeof(Item));
     h->index = malloc(sizeN * sizeof(int));
     h->n = 0;
@@ -21,13 +21,13 @@ p_fp createFP(int sizeN){
     return h;
 }
 
-void destructFP(p_fp h){
+void destructFP(pFp h){
     free(h->v);
     free(h->index);
     free(h);
 }
 
-void swapItem(p_fp h, int i, int j){
+void swapItem(pFp h, int i, int j){
     h->index[h->v[i].vertex] = j;
     h->index[h->v[j].vertex] = i;
 
@@ -36,14 +36,14 @@ void swapItem(p_fp h, int i, int j){
     h->v[j] = aux;
 }
 
-void upHeap(p_fp h, int i){
+void upHeap(pFp h, int i){
     while(i > 0 && h->v[FATHER(i)].priority > h->v[i].priority){
         swapItem(h, i, FATHER(i));
         i = FATHER(i);
     }
 }
 
-void downHeap(p_fp h, int i){
+void downHeap(pFp h, int i){
     int smaller = i;
     int l = LEFT(i);
     int r = RIGHT(i);
@@ -60,7 +60,7 @@ void downHeap(p_fp h, int i){
     }
 }
 
-void inputFP(p_fp h, int vertex, int priority){
+void inputFP(pFp h, int vertex, int priority){
     if(h->n >= h->sizeN){
         return;
     }
@@ -73,7 +73,7 @@ void inputFP(p_fp h, int vertex, int priority){
     upHeap(h, pos);
 }
 
-int emptyFP(p_fp h){
+int emptyFP(pFp h){
     if(h->n == 0){
         return 1;
     }else{
@@ -81,7 +81,7 @@ int emptyFP(p_fp h){
     }
 }
 
-int extractMin(p_fp h){
+int extractMin(pFp h){
     Item min = h->v[0];
     int vMin = min.vertex;
 
@@ -94,7 +94,7 @@ int extractMin(p_fp h){
     return vMin;
 }
 
-int getPriority(p_fp h, int vertex){
+int getPriority(pFp h, int vertex){
     int pos = h->index[vertex];
     if(pos == -1){
         return -1;
@@ -102,7 +102,7 @@ int getPriority(p_fp h, int vertex){
     return h->v[pos].priority;
 }
 
-void decreasePriority(p_fp h, int vertex, int newPriority){
+void decreasePriority(pFp h, int vertex, int newPriority){
     int pos = h->index[vertex];
     if(pos == -1){
         return;

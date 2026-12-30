@@ -33,7 +33,7 @@ typedef Graph *pGraph;
 
 /// NAO USADAS AINDA
 /// ----- removeEdgeDigraphMatrix
-/// ----- inputEdgeMatrix e o remove -- MAS PQ ESTOU USANDO DIGRAFO -
+/// ----- inputEdgeMatrix e o remove -- PQ ESTOU USANDO DIGRAFO -
 /// ----- printEdgesMatrix
 /// ----- readGraphMatrix
 /// ----- havePath
@@ -278,7 +278,7 @@ int havePathRec(pGraphMatrix g, int *visited, int v, int t){
 }
 
 /*
-UTILIDADE DA BUSCA EM PROFUNDIDADE
+UTILIDADE DA BUSCA EM PROFUNDIDADE --- DSS
 Detecção de ciclos:
 Enquanto você mergulha em um caminho, se encontrar um nó que já está no caminho atual, você achou um loop.
 
@@ -300,7 +300,7 @@ int *DepthSearchStack(pGraphMatrix g, int s){
     StackP p;
     initializeStack(&p);
     push(&p,s);
-    father[s] = 0;
+    father[s] = s;
 
     while(p.top != NULL){
         v = pop(&p);

@@ -76,7 +76,7 @@
 	<stdio.h>
 	<stdlib.h>
 
-1798570941source:/home/daza/projetos/graph/graph/graph/main.c
+1798591726source:/home/daza/projetos/graph/graph/graph/main.c
 	"MatrixAdjacencyGraph.h"
 	"ListAdjacencyGraph.h"
 	"stackP.h"
@@ -99,20 +99,21 @@
 	<stdio.h>
 	<stdlib.h>
 
-1798575717source:/home/daza/projetos/graph/graph/graph/MatrixAdjacencyGraph.c
+1798649340source:/home/daza/projetos/graph/graph/graph/MatrixAdjacencyGraph.c
 	"MatrixAdjacencyGraph.h"
 	"stackP.h"
 	"queuQ.h"
 	"limits.h"
+	"binaryHeap.h"
 
 1798471175source:/home/daza/projetos/graph/graph/graph/ListAdjacencyGraph.c
 	"ListAdjacencyGraph.h"
 
-1798482215source:/home/daza/projetos/graph/graph/graph/binaryHeap.c
+1798587023source:/home/daza/projetos/graph/graph/graph/binaryHeap.c
 	"binaryHeap.h"
 	<stdlib.h>
 
-1798399430/home/daza/projetos/graph/graph/graph/binaryHeap.h
+1798576511/home/daza/projetos/graph/graph/graph/binaryHeap.h
 
 1798502584/home/daza/projetos/graph/graph/graph/musicPlayer.h
 	"MatrixAdjacencyGraph.h"

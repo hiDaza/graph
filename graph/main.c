@@ -321,8 +321,8 @@ void renderHeader(const char *modeLabel, const Music catalog[], int currentMusic
 
 void showPlayerMenu(int isWeighted) {
     printf("\n  %s%sCONTROLES%s\n", CLR_BOLD, CLR_WHITE, CLR_RESET);
-    printf("  %s[1]%s Proxima recomendada   %s(Modo Bolha)%s\n", CLR_GREEN, CLR_RESET, CLR_GRAY, CLR_RESET);
-    printf("  %s[2]%s Proxima recomendada   %s(Modo Sem Bolhas)%s\n", CLR_GREEN, CLR_RESET, CLR_GRAY, CLR_RESET);
+    printf("  %s[1]%s Proxima recomendada   %s(Vizinhos imediatos )%s\n", CLR_GREEN, CLR_RESET, CLR_GRAY, CLR_RESET);
+    printf("  %s[2]%s Proxima recomendada   %s(Modo Exploração)%s\n", CLR_GREEN, CLR_RESET, CLR_GRAY, CLR_RESET);
     printf("  %s[3]%s Escolher musica       %s(Catalogo completo)%s\n", CLR_CYAN, CLR_RESET, CLR_GRAY, CLR_RESET);
     printf("  %s[4]%s Parar reproducao\n", CLR_YELLOW, CLR_RESET);
     printf("  %s[8]%s Proxima da playlist   %s(Fila BFS)%s\n", CLR_MAGENTA, CLR_RESET, CLR_GRAY, CLR_RESET);
@@ -560,12 +560,14 @@ void runPlayerUnweighted(pGraphMatrix g, const Music catalog[], int totalMusics,
                     snprintf(lastStatus, sizeof(lastStatus), "Escolha uma musica primeiro na opcao [3]!");
                     break;
                 }
+                ///AQUI ELE FAZ UMA RECOMENDAÇÃO DIRETA DO VIZINHO MAIS PROXIMO E NAO POSSUI HISTORICO
+                ///isso leva a loops de m esmas músicas
                 int nextId = getNextRecommendation(g, currentMusicId, catalog, totalMusics);
                 if (nextId >= 0 && nextId < totalMusics) {
                     currentMusicId = nextId;
                     isPlaying = 1;
                     playMusic(&catalog[currentMusicId]);
-                    snprintf(lastStatus, sizeof(lastStatus), "[MODO BOLHA] Reproduzindo %s", catalog[currentMusicId].title);
+                    snprintf(lastStatus, sizeof(lastStatus), "[Recomendação Direta] Reproduzindo %s", catalog[currentMusicId].title);
                 } else {
                     snprintf(lastStatus, sizeof(lastStatus), "Nao foi possivel encontrar uma recomendacao.");
                 }
@@ -576,13 +578,15 @@ void runPlayerUnweighted(pGraphMatrix g, const Music catalog[], int totalMusics,
                     snprintf(lastStatus, sizeof(lastStatus), "Escolha uma musica primeiro na opcao [3]!");
                     break;
                 }
+                ///AQUI ELE GUARDA UM HISTORICO EVITANDO REPETIÇÃO, E VAI ALEM DO VIZINHO MAIS PROXIMO
+                /// ELE USA NO FRIENDS PARA BUSCAR RECOMENDAÇÕES ALÉM DAS OBVIAS EVITANDO FICAR EM UMA BOLHA
                 int nextId = getNextRecommendationNoBubble(g, currentMusicId, history, historySize, totalMusics);
                 if (nextId >= 0 && nextId < totalMusics) {
                     currentMusicId = nextId;
                     if (historySize < totalMusics) history[historySize++] = currentMusicId;
                     isPlaying = 1;
                     playMusic(&catalog[currentMusicId]);
-                    snprintf(lastStatus, sizeof(lastStatus), "[SEM BOLHAS] Reproduzindo %s", catalog[currentMusicId].title);
+                    snprintf(lastStatus, sizeof(lastStatus), "[Modo Exploração] Reproduzindo %s", catalog[currentMusicId].title);
                 } else {
                     historySize = 0;
                     history[historySize++] = currentMusicId;
@@ -654,17 +658,30 @@ void runPlayerUnweighted(pGraphMatrix g, const Music catalog[], int totalMusics,
     free(history);
 }
 
-/* =========================================================================
- *  FUNCOES DO MODO 2: DIGRAFO UNIPARTIDO COM PESO (Musica <-> Musica)
- * ========================================================================= */
+
+/// FUNÇÕES DO DIGRAFO COM PESO /////////
 
 int nextRecWeight(pGraphMatrix g, int currentId) {
+
     int outSize = 0;
     int *recs = recomendationsMatrixWeight(g, currentId, &outSize);
-    int chosen = (outSize > 0) ? recs[0] : -1;
+    int chosen = -1;
+
+    if (outSize > 0) {
+        int bestWeight = g->adj[currentId][recs[0]];
+        int tiedCount = 1;
+
+        while (tiedCount < outSize && g->adj[currentId][recs[tiedCount]] == bestWeight) {
+            tiedCount++;
+        }
+
+        chosen = recs[rand() % tiedCount];
+    }
+
     free(recs);
     return chosen;
 }
+
 
 int nextRecNoBubbleWeight(pGraphMatrix g, int currentId, int *history, int historySize, int totalMusics) {
     int outSize = 0;
@@ -936,7 +953,7 @@ int main(void) {
         {9,  G_FUNK,  "A Danca",                                "Hariel",         "musicas/adanca.mp3"},
         {10, G_FUNK,  "Piramide Social",                        "Hariel",         "musicas/piramidesocial.mp3"},
         {11, G_FUNK,  "Cheia de Marra",                         "Livinho",        "musicas/cheiademarra.mp3"},
-        {12, G_SAMBA, "Faixa Amarela",                          "Zeca Pagodinho", "musicas/faixamarela.mp3"},
+        {12, G_SAMBA, "Faixa Amarela",                          "Zeca Pagodinho", "musicas/faixaamarela.mp3"},
         {13, G_SAMBA, "Nao Deixe o Samba Morrer",               "Alcione",        "musicas/naodeixeosambamorrer.mp3"},
         {14, G_SAMBA, "Mas Que Nada",                           "Jorge Ben",      "musicas/masquenada.mp3"}
     };
